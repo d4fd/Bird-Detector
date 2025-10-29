@@ -1,0 +1,38 @@
+Time until first peck: Family comparison
+Input: data/processed/Data_until_21.csv 
+N Corvidae: 55  | N Paridae: 48 
+
+=== Welch Two Sample t-test ===
+
+	Welch Two Sample t-test
+
+data:  Duration by Family
+t = 3.5194, df = 61.632, p-value = 0.0008193
+alternative hypothesis: true difference in means between group Corvidae (Rabenvögel) and group Paridae (Meisen) is not equal to 0
+95 percent confidence interval:
+ 0.8523458 3.0941375
+sample estimates:
+mean in group Corvidae (Rabenvögel)      mean in group Paridae (Meisen) 
+                           3.440200                            1.466958 
+
+
+=== Wilcoxon Rank-Sum Test (Mann–Whitney U) ===
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  Duration by Family
+W = 2108, p-value = 1.926e-07
+alternative hypothesis: true location shift is not equal to 0
+
+
+--- Summary Statistics ---
+
+Corvidae (Rabenvögel):
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.800   1.609   2.534   3.440   4.167  30.066 
+Standard deviation: 4.01699 
+
+Paridae (Meisen):
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 0.1330  0.7662  1.2580  1.4670  1.8005  5.2170 
+Standard deviation: 1.00315 
