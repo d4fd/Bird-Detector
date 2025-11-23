@@ -1,7 +1,10 @@
 short paper - The Role of Body Size in Skittishness Among Songbirds.pdf
 data/test_data/
-data/raw_recordings/wildlife_footage_*
 !data/raw_recordings/wildlife_footage_2025_03_21/wildlife_20250321_072811.mp4
+!data/raw_recordings/wildlife_footage_2025_03_21/activity_log.csv
+!data/raw_recordings/auto_detections_summary_unweighted2025_03_21.csv
+
+data/raw_recordings/wildlife_footage_*
 dataset_yolo
 data/processed/Data_until_20.csv
 archive/
