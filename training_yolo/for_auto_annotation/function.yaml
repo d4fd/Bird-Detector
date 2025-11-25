@@ -1,0 +1,79 @@
+metadata:
+  name: pth-ultralytics-bird-yolo11
+  namespace: nuclio
+  annotations:
+    # How it will appear in CVAT → Models
+    name: Bird YOLO11 (Ultralytics)
+    type: detector                      # "detector" = returns boxes for an image
+    framework: PyTorch
+    spec: |
+      [
+        { "id": 1, "name": "Corvus_corone" },
+        { "id": 2, "name": "Pica_pica" },
+        { "id": 3, "name": "Parus_major" },
+        { "id": 4, "name": "Cyanistes_caeruleus" }
+      ]
+
+spec:
+  description: Ultralytics YOLO11 detector for birds (served via Nuclio for CVAT auto-annotation)
+  runtime: 'python:3.10'
+  handler: main:handler                 # main.py → handler(context, event)
+  eventTimeout: 120s
+
+  # Build the function image
+  build:
+    baseImage: python:3.10-slim
+    image: cvat/pth.ultralytics.bird_yolo11
+    directives:
+      preCopy:
+        - kind: ENV
+          value: DEBIAN_FRONTEND=noninteractive
+        # let pip install into system site-packages despite PEP 668
+        - kind: ENV
+          value: PIP_BREAK_SYSTEM_PACKAGES=1
+        - kind: ENV
+          value: ULTRALYTICS_SETTINGS=http=False,analytics=False,checks=False
+        - kind: ENV
+          value: MPLCONFIGDIR=/tmp  # avoids matplotlib cache perms warnings
+        - kind: RUN
+          value: apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 libgomp1 libsm6 libxext6 libxrender1 && rm -rf /var/lib/apt/lists/*
+        - kind: WORKDIR
+          value: /opt/nuclio
+        - kind: RUN
+          value: python3 -m pip install --no-cache-dir --upgrade pip
+        - kind: RUN
+          value: python3 -m pip install --no-cache-dir torch==2.2.2+cpu torchvision==0.17.2+cpu -f https://download.pytorch.org/whl/torch_stable.html
+        - kind: RUN
+          value: python3 -m pip install --no-cache-dir ultralytics==8.* pillow==10.* opencv-python-headless==4.* numpy==1.*
+
+  # HTTP trigger (what CVAT calls)
+  triggers:
+    myHttpTrigger:
+      kind: 'http'
+      maxWorkers: 1
+      workerAvailabilityTimeoutMilliseconds: 100000
+      attributes:
+        maxRequestBodySize: 33554432   # 32 MB images
+
+  # Run policy + mount mode (like in the Detectron2 example)
+  platform:
+    attributes:
+      restartPolicy:
+        name: always
+        maximumRetryCount: 3
+      mountMode: volume
+
+  # Where the weights live inside the container, and where to find them
+  env:
+    - name: MODEL_PATH
+      value: /opt/nuclio/model/best.pt
+
+  # Mount your host model directory into the container
+  volumes:
+    - volume:
+        name: bird-model
+        hostPath:
+          path: /home/dhess/cvat/serverless/openvino/omz/public/bird_yolo11/model   # <-- ABSOLUTE HOST PATH
+      volumeMount:
+        name: bird-model
+        mountPath: /opt/nuclio/model
