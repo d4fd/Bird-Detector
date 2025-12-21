@@ -12,7 +12,7 @@ venv/
 
 training_yolo/*
 !training_yolo/for_auto_annotation/
-!training_yolo/Annotated_Data_v2/
+training_yolo/Annotated_Data_v2/
 !training_yolo/runs
 training_yolo/runs/*
 !training_yolo/runs/detect
