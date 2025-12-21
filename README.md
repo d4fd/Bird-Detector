@@ -1,5 +1,5 @@
 # Bird-Detector
-#### Video Demo:  <URL HERE>
+#### Video Demo:  [Bird Detector](https://youtu.be/4KO2vlWFX84)
 #### Description:
 
 This repository documents a behavioral biology pipeline for **automated bird behavior quantification using computer vision**.
