@@ -12,6 +12,8 @@ The intended use would be to follow along with ones own biological question. Reu
 
 A provided example for using this program to answer a biological question can be seen under *“short paper - The Role of Body Size in Skittishness Among Songbirds.pdf“*  this README also details how the data for this specific topic was processed etc. Just make sure to adapt everything to your specific usecase.
 
+Disclaimer: AI was used in the making of this project
+
 - `data/raw_recordings`: unprocessed camera footage and automated detection results
 - `data/processed`: cleaned datasets, BORIS exports
 - `training_yolo`: YOLO training setup, training data, models
