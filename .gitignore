@@ -18,8 +18,8 @@ training_yolo/runs/*
 !training_yolo/runs/detect
 training_yolo/runs/detect/*
 !training_yolo/runs/detect/train
-!training_yolo/runs/detect/tracking_examples_unweighted
-!training_yolo/runs/detect/tracking_examples_weighted
+training_yolo/runs/detect/tracking_examples_unweighted
+training_yolo/runs/detect/tracking_examples_weighted
 !training_yolo/split_data.py
 __pycache__/
 *.pyc
